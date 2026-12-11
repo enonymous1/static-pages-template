@@ -1,0 +1,21 @@
+# Tooling for this repo only. The site has no runtime dependencies
+# and the Python tools are standard-library only; this file exists so
+# ruff and pytest have one agreed configuration. CI pins the ruff
+# version (ruff==0.17.6) so an upstream release cannot turn CI red
+# on a change that has nothing to do with it.
+[project]
+name = "__REPO_NAME__"
+version = "0.1.0"
+description = "__PROJECT_DESCRIPTION__"
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

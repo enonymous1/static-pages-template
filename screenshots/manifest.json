@@ -1,0 +1,16 @@
+{
+  "commit": "unknown",
+  "captured_at": "2026-12-11T13:14:04.955001+00:00",
+  "shots": [
+    {
+      "file": "desktop.png",
+      "width": 1440,
+      "height": 900
+    },
+    {
+      "file": "mobile.png",
+      "width": 390,
+      "height": 844
+    }
+  ]
+}
