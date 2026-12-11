@@ -123,3 +123,20 @@ def test_dependabot_grouped_monthly_actions_only():
     assert "interval: monthly" in text
     assert "groups:" in text
     assert "package-ecosystem: pip" not in text
+
+
+def test_hero_actions_flex_and_mobile_stack():
+    assert 'class="hero-actions"' in read("index.html")
+    css = read("assets/css/site.css")
+    assert ".hero-actions {" in css
+    assert "display: flex" in css
+    assert "flex-wrap: wrap" in css
+    assert "gap: 0.6rem" in css
+    # Equal heights: both buttons carry a 1px border.
+    assert "border: 1px solid transparent" in css
+    assert "margin-right: 0.6rem" not in css
+    # Narrow screens: stacked, full-width buttons.
+    assert "@media (max-width: 30rem)" in css
+    assert "flex-direction: column" in css
+    assert ".hero-actions .button {" in css
+    assert "width: 100%" in css

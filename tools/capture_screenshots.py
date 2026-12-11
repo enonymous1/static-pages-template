@@ -1,9 +1,14 @@
 """Capture README screenshots with a headless Chromium/Chrome.
 
-Writes screenshots/desktop.png (1440x900), screenshots/mobile.png
-(390x844), and screenshots/manifest.json recording the commit the
-shots were taken at, so a stale screenshot is detectable (page
-commit newer than the manifest commit).
+One run writes the standard four shots — desktop (1440x900) and
+mobile (390x844), each in dark and light:
+screenshots/desktop-dark.png, screenshots/desktop-light.png,
+screenshots/mobile-dark.png, screenshots/mobile-light.png — plus
+screenshots/manifest.json listing all four with their theme and
+recording the commit the shots were taken at, so a stale
+screenshot is detectable (page commit newer than the manifest
+commit). Dark shots use --force-dark-mode, which flips the OS
+preference the site's Auto theme follows; light is the default.
 
 Serves the staged _site/ (building it first if absent) on the next
 available port from a preferred one, and logs the actual URL.
@@ -33,7 +38,12 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site  # noqa: E402
 
-SHOTS = [("desktop", 1440, 900), ("mobile", 390, 844)]
+SHOTS = [
+    ("desktop", 1440, 900, "dark"),
+    ("desktop", 1440, 900, "light"),
+    ("mobile", 390, 844, "dark"),
+    ("mobile", 390, 844, "light"),
+]
 PREFERRED_PORT = 8771
 
 
@@ -91,7 +101,7 @@ def git_commit(root: Path) -> str:
     return "unknown"
 
 
-def capture(root: Path, browser: str, dark: bool = False) -> list[Path]:
+def capture(root: Path, browser: str) -> list[Path]:
     site_dir = root / "_site"
     if not (site_dir / "index.html").exists():
         build_site.build(root, site_dir)
@@ -111,9 +121,8 @@ def capture(root: Path, browser: str, dark: bool = False) -> list[Path]:
               f"taken; using {port} instead")
     written: list[Path] = []
     try:
-        for name, width, height in SHOTS:
-            suffix = "-dark" if dark else ""
-            out = shots_dir / f"{name}{suffix}.png"
+        for name, width, height, theme in SHOTS:
+            out = shots_dir / f"{name}-{theme}.png"
             command = [
                 browser,
                 "--headless=new",
@@ -124,7 +133,7 @@ def capture(root: Path, browser: str, dark: bool = False) -> list[Path]:
                 f"--screenshot={out}",
                 "--virtual-time-budget=5000",
             ]
-            if dark:
+            if theme == "dark":
                 command.append("--force-dark-mode")
             command.append(url)
             result = subprocess.run(command, capture_output=True, text=True,
@@ -132,32 +141,34 @@ def capture(root: Path, browser: str, dark: bool = False) -> list[Path]:
             if result.returncode != 0 or not out.exists() or out.stat().st_size == 0:
                 raise RuntimeError(
                     f"browser failed for {name}: {result.stderr.strip()[-500:]}")
-            print(f"capture_screenshots: wrote {out} ({width}x{height})")
+            print(f"capture_screenshots: wrote {out} ({width}x{height}, {theme})")
             written.append(out)
     finally:
         server.shutdown()
         server.server_close()
 
-    if not dark:
-        manifest = {
-            "commit": git_commit(root),
-            "captured_at": datetime.now(timezone.utc).isoformat(),
-            "shots": [
-                {"file": f"{name}.png", "width": width, "height": height}
-                for name, width, height in SHOTS
-            ],
-        }
-        (shots_dir / "manifest.json").write_text(
-            json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-        print(f"capture_screenshots: manifest commit {manifest['commit']}")
+    manifest = {
+        "commit": git_commit(root),
+        "captured_at": datetime.now(timezone.utc).isoformat(),
+        "shots": [
+            {
+                "file": f"{name}-{theme}.png",
+                "width": width,
+                "height": height,
+                "theme": theme,
+            }
+            for name, width, height, theme in SHOTS
+        ],
+    }
+    (shots_dir / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    print(f"capture_screenshots: manifest commit {manifest['commit']}")
     return written
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=repo_root())
-    parser.add_argument("--dark", action="store_true",
-                        help="capture *-dark.png variants instead")
     args = parser.parse_args(argv)
     browser = find_browser()
     if browser is None:
@@ -167,7 +178,7 @@ def main(argv: list[str] | None = None) -> int:
               "screenshots were left untouched.", file=sys.stderr)
         return 1
     try:
-        capture(args.root, browser, dark=args.dark)
+        capture(args.root, browser)
     except RuntimeError as exc:
         print(f"capture_screenshots: {exc}", file=sys.stderr)
         return 1

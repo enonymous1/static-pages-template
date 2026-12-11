@@ -10,13 +10,16 @@ Live site: https://__GITHUB_OWNER__.github.io/__REPO_NAME__/
 
 ## What it looks like
 
-![Desktop screenshot](screenshots/desktop.png)
+| <img src="screenshots/desktop-dark.png" width="480" alt="The template home page on desktop, dark mode"> | <img src="screenshots/desktop-light.png" width="480" alt="The same page, light mode"> |
+| --- | --- |
 
-![Mobile screenshot](screenshots/mobile.png)
+| <img src="screenshots/mobile-dark.png" width="300" alt="The template home page on a phone, dark mode"> | <img src="screenshots/mobile-light.png" width="300" alt="The template home page on a phone, light mode"> |
+| --- | --- |
 
-Screenshots are captured from the real site by
-`tools/capture_screenshots.py`; `screenshots/manifest.json` records
-the commit they were taken at, so a stale shot is detectable.
+Four screenshots — desktop and mobile, each in dark and light —
+captured from the real site by `tools/capture_screenshots.py`;
+`screenshots/manifest.json` records the commit they were taken at,
+so a stale shot is detectable.
 
 ## Features
 

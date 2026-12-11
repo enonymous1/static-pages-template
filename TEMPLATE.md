@@ -81,5 +81,6 @@ template, apply the same change to the other in the same sitting:
 - [ ] Pages split-jobs shape (validate / build / deploy)
 - [ ] Dependabot grouped-monthly shape
 - [ ] `docs/workflows.md` entries for shared actions
-- [ ] README badge row and screenshot sizes/manifest shape
+- [ ] README badge row and the standard screenshot set
+      (desktop/mobile x dark/light, manifest listing all four)
 - [ ] Ruff pin and line-length
