@@ -1,12 +1,12 @@
-# __PROJECT_NAME__
+# static-pages-template
 
-[![CI](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/ci.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/ci.yml)
-[![Pages](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/pages.yml/badge.svg)](https://github.com/__GITHUB_OWNER__/__REPO_NAME__/actions/workflows/pages.yml)
+[![CI](https://github.com/enonymous1/static-pages-template/actions/workflows/ci.yml/badge.svg)](https://github.com/enonymous1/static-pages-template/actions/workflows/ci.yml)
+[![Pages](https://github.com/enonymous1/static-pages-template/actions/workflows/pages.yml/badge.svg)](https://github.com/enonymous1/static-pages-template/actions/workflows/pages.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-__PROJECT_DESCRIPTION__
+GitHub template for static Pages sites: vanilla HTML/CSS/JS, Light/Dark/Auto modes with five accessible color palettes, stdlib Python build/check/init tools, and a split validate/build/deploy Pages workflow.
 
-Live site: https://__GITHUB_OWNER__.github.io/__REPO_NAME__/
+Live site: https://enonymous1.github.io/static-pages-template/
 
 ## What it looks like
 
@@ -23,14 +23,37 @@ so a stale shot is detectable.
 
 ## Features
 
-- Light / Dark / Auto theme picker (Auto follows the OS live, an
-  explicit pick is remembered, no flash on load).
+- Light / Dark / Auto theme picker with five color palettes
+  (Auto follows the OS live, an explicit pick is remembered, no
+  flash on load). See [Themes](#themes).
 - Plain HTML, CSS, and JavaScript — no framework, no build step,
   no external requests.
 - Python tools are standard-library only: build, check, init, and
   screenshot capture need nothing installed.
 - GitHub Pages deployment with validate / build / deploy as
   separate workflow jobs; only staged site files are published.
+
+## Themes
+
+The header picker has two groups: **Mode** (Light / Dark / Auto)
+and **Palette** — five palettes, each with a light and a dark
+variant, previewable live from the picker (swatches show the
+palette's background, surface, and accent for the current mode).
+Every palette's text, muted, and accent-text colors meet WCAG AA
+contrast (at least 4.5:1) on its background, surface, and accent
+in both modes; a test computes the ratios from the CSS tokens.
+
+| Palette | Light accent | Dark accent |
+| --- | --- | --- |
+| Slate (default) | `#0b5cad` | `#4da3e8` |
+| Ocean | `#0e7490` | `#38bdf8` |
+| Forest | `#2f7d32` | `#7bc96f` |
+| Ember | `#b45309` | `#f59e0b` |
+| Plum | `#7e22ce` | `#c084fc` |
+
+A generated project picks its defaults at init time, for example
+`--mode dark --palette ocean` on `tools/init_project.py`; a
+visitor's own picker choice still wins over the project default.
 
 ## Local development
 
@@ -76,7 +99,7 @@ action used, with vendor, link, and typical usage.
 index.html               home page
 404.html                 not-found page
 assets/css/site.css      styles, theming, scrollbars
-assets/js/theme-picker.js  Light/Dark/Auto picker
+assets/js/theme-picker.js  mode + palette picker
 tools/                   stdlib-only Python tools
 tests/                   pytest guards
 docs/workflows.md        workflow/action reference

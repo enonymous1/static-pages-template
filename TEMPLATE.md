@@ -2,7 +2,8 @@
 
 This repo is a GitHub **template repository** for static GitHub
 Pages sites: vanilla HTML/CSS/JS, stdlib-only Python tools, the
-Light/Dark/Auto theme picker, and the split validate/build/deploy
+Light/Dark/Auto mode + five-palette theme picker, and the split
+validate/build/deploy
 Pages workflow. `tools/init_project.py` deletes this file from a
 generated project (keep it with `--keep-template`).
 
@@ -13,11 +14,20 @@ generated project (keep it with `--keep-template`).
 2. Run the init script (single line, PowerShell-safe):
 
 ```powershell
-python tools/init_project.py --name "My Site" --description "What it does" --owner myuser --repo my-site
+python tools/init_project.py --name "My Site" --description "What it does" --owner myuser --repo my-site --mode auto --palette slate
 ```
 
-That replaces every placeholder token, resets `CHANGELOG.md`,
-removes this file, and fails loudly if any token remains.
+`--mode` (`auto` / `light` / `dark`, default `auto`) and
+`--palette` (`slate` / `ocean` / `forest` / `ember` / `plum`,
+default `slate`) set the generated project's theme defaults;
+preview the palettes live in this template's demo picker first.
+A visitor's own picker choice still wins over the defaults.
+
+That replaces every placeholder token, rewrites the README's
+template identity (heading, description, badge and live-site
+URLs) to the new project, resets `CHANGELOG.md`, removes this
+file, and fails loudly if any token or template-identity string
+remains.
 
 3. Replace the placeholder copy in `index.html`, swap
    `favicon.svg`, and recapture screenshots:
@@ -42,9 +52,13 @@ python -m pytest
 ## What the placeholders are
 
 The init script replaces the project name, description, GitHub
-owner, and repo name tokens wherever they appear (pages, README
-badges, sitemap, robots, pyproject, docs). The site renders fine
-before init, so you can preview the template as-is.
+owner, and repo name tokens wherever they appear (pages, sitemap,
+robots, pyproject, docs). The README is the exception: it presents
+as the finished template (real heading, description, badges, and
+live-site link, so the template's GitHub landing page works), and
+init rewrites those exact identity strings to the new project.
+The site renders fine before init, so you can preview the
+template as-is.
 
 ## Notes and gotchas
 
@@ -74,7 +88,12 @@ template, apply the same change to the other in the same sitting:
 
 - [ ] Theme picker markup, icons (sun / moon / half-circle), and
       keyboard behavior
-- [ ] Pre-paint theme script and stored-mode semantics
+- [ ] Palette table (five palettes x light/dark token values),
+      palette swatches, and AA contrast guard
+- [ ] Pre-paint theme script, stored mode/palette semantics, and
+      the init `--mode` / `--palette` default flags
+- [ ] README template identity (heading, description, badges,
+      live-site link) and init's identity rewrite
 - [ ] Scrollbar styling (thin, themed, stable gutter, site-wide)
 - [ ] Action versions (checkout, setup-python, setup-node,
       configure-pages, upload-pages-artifact + deploy-pages pair)

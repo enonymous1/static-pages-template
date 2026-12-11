@@ -90,15 +90,21 @@ def check_pages(root: Path, errors: list[str]) -> None:
             "data-theme-picker-menu",
             'role="menuitemradio"',
             "data-theme-mode",
+            "data-palette",
+            "data-palette-option",
             "prefers-color-scheme: dark",
         ]:
             if marker not in text:
                 errors.append(f"{name}: missing theme marker {marker!r}")
-        if text.count('role="menuitemradio"') != 3:
-            errors.append(f"{name}: expected 3 menuitemradio theme options")
+        if text.count('role="menuitemradio"') != 8:
+            errors.append(
+                f"{name}: expected 8 menuitemradio options (3 modes + 5 palettes)")
         for mode in ["light", "dark", "auto"]:
             if f'data-theme-option="{mode}"' not in text:
                 errors.append(f"{name}: missing theme option {mode!r}")
+        for palette in ["slate", "ocean", "forest", "ember", "plum"]:
+            if f'data-palette-option="{palette}"' not in text:
+                errors.append(f"{name}: missing palette option {palette!r}")
         for ref in ASSET_REF.findall(text):
             if _is_external(ref):
                 errors.append(f"{name}: external asset reference {ref!r}")

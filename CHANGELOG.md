@@ -7,7 +7,23 @@ entry.
 
 ## [Unreleased]
 
+### Added
+
+- Five color palettes (Slate, Ocean, Forest, Ember, Plum), each
+  with light and dark variants, previewable live from the theme
+  picker's new Palette group with swatches. All text, muted, and
+  accent-text colors meet WCAG AA contrast in both modes, guarded
+  by a test that computes the ratios from the CSS tokens.
+  `tools/init_project.py` gains `--mode` and `--palette` to set a
+  generated project's theme defaults.
+
 ### Changed
+
+- The README now presents as the finished template (real heading,
+  description, CI/Pages badges, and live-site link) instead of
+  placeholder tokens that rendered as broken badge images on
+  GitHub; `tools/init_project.py` rewrites that identity to the
+  generated project and fails if any of it survives.
 
 - README "What it looks like" now shows light and dark screenshots
   side by side (desktop and mobile pairs), and

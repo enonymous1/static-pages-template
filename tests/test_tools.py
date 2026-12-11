@@ -60,6 +60,32 @@ def test_init_replaces_tokens_and_resets_changelog(tmp_path):
     assert "my-site-theme-mode" in index
     readme = (target / "README.md").read_text(encoding="utf-8")
     assert "github.com/myuser/my-site" in readme
+    # README identity rewritten: heading, description, badges, live link.
+    assert readme.startswith("# My Site\n")
+    assert "\nA test site\n" in readme
+    assert "github.com/myuser/my-site/actions/workflows/ci.yml/badge.svg" in readme
+    assert "github.com/myuser/my-site/actions/workflows/pages.yml/badge.svg" in readme
+    assert "https://myuser.github.io/my-site/" in readme
+    # No template identity survives anywhere in the copy. Built
+    # dynamically so this test file itself does not trip the scan.
+    slug = "enonymous1" + "/" + "static-pages-template"
+    pages = "enonymous1" + ".github.io/" + "static-pages-template"
+    description = (
+        "GitHub template for static Pages sites: vanilla HTML/CSS/JS, "
+        "Light/Dark/Auto modes with five accessible color palettes, "
+        "stdlib Python build/check/init tools, and a split "
+        "validate/build/deploy Pages workflow."
+    )
+    for path in init_project.text_files(target):
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        assert slug not in text, f"template slug left in {path}"
+        assert pages not in text, f"template Pages host left in {path}"
+        assert description not in text, f"template description left in {path}"
+    # Theme defaults stay auto/slate unless flags say otherwise.
+    for name in ["index.html", "404.html", "assets/js/theme-picker.js"]:
+        text = (target / name).read_text(encoding="utf-8")
+        assert 'DEFAULT_MODE = "auto"' in text, name
+        assert 'DEFAULT_PALETTE = "slate"' in text, name
     changelog = (target / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [Unreleased]" in changelog
     assert "My Site" in changelog
@@ -82,3 +108,26 @@ def test_init_warns_and_changes_nothing_when_already_initialized(tmp_path):
     changelog_before = (target / "CHANGELOG.md").read_text(encoding="utf-8")
     assert init_project.init(target, VALUES) == 0
     assert (target / "CHANGELOG.md").read_text(encoding="utf-8") == changelog_before
+
+
+def test_init_mode_and_palette_defaults(tmp_path):
+    target = copy_template(tmp_path)
+    assert init_project.init(target, VALUES, mode="dark", palette="ocean") == 0
+    for name in ["index.html", "404.html", "assets/js/theme-picker.js"]:
+        text = (target / name).read_text(encoding="utf-8")
+        assert 'DEFAULT_MODE = "dark"' in text, name
+        assert 'DEFAULT_PALETTE = "ocean"' in text, name
+        assert 'DEFAULT_MODE = "auto"' not in text, name
+        assert 'DEFAULT_PALETTE = "slate"' not in text, name
+    assert check_site.check(target) == []
+
+
+def test_init_rejects_invalid_mode_and_palette():
+    import pytest
+
+    base = ["--name", "My Site", "--description", "Desc",
+            "--owner", "myuser", "--repo", "my-site"]
+    with pytest.raises(SystemExit):
+        init_project.main(base + ["--mode", "bogus"])
+    with pytest.raises(SystemExit):
+        init_project.main(base + ["--palette", "bogus"])
