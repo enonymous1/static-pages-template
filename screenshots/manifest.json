@@ -1,16 +1,30 @@
 {
-  "commit": "092f340c5309e28707036651e6ddad37e0022610",
-  "captured_at": "2026-12-11T13:14:59.189370+00:00",
+  "commit": "e352a1f4c7ba9fd0f7ea5247f6f4f7995d6bd7f5",
+  "captured_at": "2026-12-11T14:43:15.291053+00:00",
   "shots": [
     {
-      "file": "desktop.png",
+      "file": "desktop-dark.png",
       "width": 1440,
-      "height": 900
+      "height": 900,
+      "theme": "dark"
     },
     {
-      "file": "mobile.png",
+      "file": "desktop-light.png",
+      "width": 1440,
+      "height": 900,
+      "theme": "light"
+    },
+    {
+      "file": "mobile-dark.png",
       "width": 390,
-      "height": 844
+      "height": 844,
+      "theme": "dark"
+    },
+    {
+      "file": "mobile-light.png",
+      "width": 390,
+      "height": 844,
+      "theme": "light"
     }
   ]
 }

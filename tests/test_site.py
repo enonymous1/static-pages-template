@@ -140,3 +140,28 @@ def test_hero_actions_flex_and_mobile_stack():
     assert "flex-direction: column" in css
     assert ".hero-actions .button {" in css
     assert "width: 100%" in css
+
+
+def test_standard_screenshot_set():
+    import json
+
+    expected = {
+        "desktop-dark.png": ("dark", 1440, 900),
+        "desktop-light.png": ("light", 1440, 900),
+        "mobile-dark.png": ("dark", 390, 844),
+        "mobile-light.png": ("light", 390, 844),
+    }
+    for name in expected:
+        assert (ROOT / "screenshots" / name).is_file(), name
+    manifest = json.loads(read("screenshots/manifest.json"))
+    shots = {shot["file"]: shot for shot in manifest["shots"]}
+    assert set(shots) == set(expected)
+    for name, (theme, width, height) in expected.items():
+        assert shots[name]["theme"] == theme
+        assert shots[name]["width"] == width
+        assert shots[name]["height"] == height
+    readme = read("README.md")
+    for name in expected:
+        assert f"screenshots/{name}" in readme, name
+    assert "screenshots/desktop.png" not in readme
+    assert "screenshots/mobile.png" not in readme
